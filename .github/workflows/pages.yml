@@ -1,0 +1,35 @@
+# Deploys the site with GitHub Actions instead of serving the branch, so temporary
+# social-media videos never enter git. They live as assets on the release "temp-media"
+# (not in the repo or its history), named <expire-epoch>-<slug>.mp4. Each run copies the
+# unexpired ones into media/ in the deployed artifact and deletes expired ones.
+# Hourly, so an expired file drops off the site within the hour.
+name: pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  schedule: [{ cron: "23 * * * *" }]
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Temp media from release (never committed)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -eu
+          mkdir -p media
+          now=$(date +%s)
+          for a in $(gh release view temp-media --json assets --jq '.assets[].name' 2>/dev/null || true); do
+            t=${a%%-*}; case "$t" in ''|*[!0-9]*) t=0 ;; esac
+            if [ "$now" -gt "$t" ]; then gh release delete-asset temp-media "$a" -y
+            else gh release download temp-media -p "$a" -D media; fi
+          done
+          ls -la media
+          rm -rf .git .github
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+      - id: d
+        uses: actions/deploy-pages@v4
