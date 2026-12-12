@@ -1,9 +1,15 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Gulf Coast Meet #2</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif;border-top:12px solid #0066b3;border-bottom:12px solid #ed1c24;height:100vh}main{width:86%;margin:4vh auto}header{border-bottom:4px solid #0066b3;padding-bottom:2vh}small{color:#0066b3;font-size:2vw;font-weight:bold;letter-spacing:.05em}h1{font-size:4.3vw;line-height:1.03;margin:1vh 0}h2{font-size:2.4vw;margin:0;color:#444}section{display:grid;grid-template-columns:40% 60%;align-items:center;padding:1.7vh 2vw;font-size:2.55vw;font-weight:bold;border-bottom:1px solid #d4dbe2}section:nth-of-type(even){background:#f2f6fa}section.lunch{background:#fff0f0}b{color:#0066b3}footer{display:flex;justify-content:space-between;font-size:1.4vw;color:#555;margin-top:2vh}#cd{margin-top:3vh;text-align:center;font-size:3.2vw;font-weight:bold;color:#0066b3}#cd span{color:#ed1c24}#cdn{text-align:center;font-size:1.2vw;color:#777;margin-top:.6vh}</style><main><header><small>TBTA | FIRST® TECH CHALLENGE</small><h1>Gulf Coast Robotics · Meet #2</h1><h2>Event Schedule | December 12, 2026 | Dunedin High School</h2></header><section><b>9:30 AM</b>Drivers Meeting</section><section><b>10:00 AM</b>Opening Remarks</section><section><b>10:15 AM – Noon</b>Qualification Matches</section><section class="lunch"><b>Noon – 1:00 PM</b>Lunch Break</section><section><b>1:00 – 4:00 PM</b>Qualification Matches</section><section><b>4:00 – 4:15 PM</b>Closing Remarks</section><footer><span>All times Eastern · Schedule subject to change</span><strong>twitch.tv/tbtaonline</strong></footer><div id="cd"></div><div id="cdn">Countdown is approximate. Matches may start earlier or later.</div>
 <script>
-var T=[["Qualification matches start in","2026-12-12T10:15:00-05:00"],["Matches resume in","2026-12-12T13:00:00-05:00"]];
-function tick(){var n=Date.now(),e=document.getElementById("cd");
-for(var i=0;i<T.length;i++){var d=new Date(T[i][1])-n;if(d>0){var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
-e.innerHTML=T[i][0]+" <span>"+(h?h+":":"")+(h&&m<10?"0":"")+m+":"+(s<10?"0":"")+s+"</span>";document.getElementById("cdn").style.display="";return}}
-e.textContent=n<new Date("2026-12-12T16:00:00-05:00")?"Qualification matches in progress":"Thanks for watching!";document.getElementById("cdn").style.display="none"}
+function t(h){return new Date("2026-12-12T"+h+":00-05:00").getTime()}
+// [from, to, label, countdown target or null]
+var P=[[0,t("10:15"),"Qualification matches start in",t("10:15")],
+[t("10:15"),t("12:00"),"Qualification matches in progress",null],
+[t("12:00"),t("13:00"),"Lunch break · matches resume in",t("13:00")],
+[t("13:00"),t("16:00"),"Qualification matches in progress",null],
+[t("16:00"),9e15,"Thanks for watching!",null]];
+function f(d){var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);return (h?h+":":"")+(h&&m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function tick(){var n=Date.now(),e=document.getElementById("cd"),x=document.getElementById("cdn");
+for(var i=0;i<P.length;i++){var p=P[i];if(n>=p[0]&&n<p[1]){
+if(p[3]){e.innerHTML=p[2]+" <span>"+f(p[3]-n)+"</span>";x.style.display=""}else{e.textContent=p[2];x.style.display="none"}return}}}
 tick();setInterval(tick,1000);
 </script></main></html>
